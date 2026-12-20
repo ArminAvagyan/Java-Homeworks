@@ -1,0 +1,464 @@
+
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class ArrayUtil {
+
+    /**
+     * Prints all positive elements of the given integer array.
+     *
+     * @param n input integer array
+     */
+    public static void printPositive(int[] n) {
+        if (n == null) {
+            System.out.println("Array is null");
+            return;
+        }
+
+        for (int i = 0; i < n.length; i++) {
+            if (n[i] > 0) {
+                System.out.println(n[i]);
+            }
+        }
+    }
+
+    /**
+     * Prints elements of the given short array in reverse order.
+     *
+     * @param s input short array
+     */
+    public static void printReverse(short[] s) {
+        if (s == null) {
+            System.out.println("Array is null");
+            return;
+        }
+
+        int i = s.length;
+        while (i > 0) {
+            System.out.println(s[--i]);
+        }
+    }
+
+    /**
+     * Finds and prints the largest element of the given long array.
+     *
+     * @param l input long array
+     */
+    public static void printMax(long[] l) {
+        if (l == null || l.length == 0) {
+            System.out.println("Array is empty or null");
+            return;
+        }
+
+        long max = Long.MIN_VALUE;
+
+        for (long value : l) {
+            max = Math.max(max, value);
+        }
+
+        System.out.println(max);
+    }
+
+    /**
+     * Finds and prints the smallest element of the given float array.
+     *
+     * @param f input float array
+     */
+    public static void printMin(float[] f) {
+        if (f == null || f.length == 0) {
+            System.out.println("Array is empty or null");
+            return;
+        }
+
+        float min = f[0];
+
+        for (float value : f) {
+            if (value < min) {
+                min = value;
+            }
+        }
+
+        System.out.println(min);
+    }
+
+    /**
+     * Copies elements from source array n into destination array m.
+     *
+     * @param n source integer array
+     * @param m destination integer array (must have length >= n.length)
+     */
+    public static void copyArray(int[] n, int[] m) {
+        if (n == null || m == null || m.length < n.length) {
+            System.out.println("Invalid arrays for copying");
+            return;
+        }
+
+        System.arraycopy(n, 0, m, 0, n.length);
+
+        System.out.println(Arrays.toString(m));
+    }
+
+    /**
+     * Creates a third array containing the element-wise sum of two equal-length arrays
+     * and prints the resulting array.
+     *
+     * @param array1 first integer array
+     * @param array2 second integer array
+     * @return resulting sum array, or null if lengths differ or arrays are null
+     */
+    public static int[] sumArrays(int[] array1, int[] array2) {
+        if (array1 == null || array2 == null ||
+                array1.length != array2.length) {
+            System.out.println("Arrays must be non-null and of equal length");
+            return null;
+        }
+
+        int[] sum = new int[array1.length];
+
+        for (int i = 0; i < sum.length; i++) {
+            sum[i] = array1[i] + array2[i];
+        }
+
+        System.out.println(Arrays.toString(sum));
+        return sum;
+    }
+
+    /**
+     * Counts how many times integer k appears in the given array and prints the count.
+     *
+     * @param array input integer array
+     * @param k     target integer value
+     * @return number of occurrences of k
+     */
+    public static int countOccurrences(int[] array, int k) {
+        if (array == null) {
+            System.out.println(0);
+            return 0;
+        }
+
+        int count = 0;
+
+        for (int number : array) {
+            count += (number == k) ? 1 : 0;
+        }
+
+        System.out.println(count);
+        return count;
+    }
+
+    /**
+     * Prints all unique index-based triples (i < j < k) of elements from the array.
+     *
+     * @param array input integer array
+     */
+    public static void printTriples(int[] array) {
+        if (array == null || array.length < 3) {
+            System.out.println("Not enough elements for triples");
+            return;
+        }
+
+        for (int i = 0; i < array.length - 2; i++) {
+            for (int j = i + 1; j < array.length - 1; j++) {
+                for (int k = j + 1; k < array.length; k++) {
+                    System.out.println("{" + array[i] + ", " +
+                            array[j] + ", " + array[k] + "}");
+                }
+            }
+        }
+    }
+
+    /**
+     * Sorts the given integer array in descending order and prints it.
+     *
+     * @param array input integer array
+     */
+    public static void sortDescending(int[] array) {
+        if (array == null) {
+            return;
+        }
+
+        for (int i = 0; i < array.length; i++) {
+            for (int j = i + 1; j < array.length; j++) {
+                if (array[i] < array[j]) {
+                    int temp = array[i];
+                    array[i] = array[j];
+                    array[j] = temp;
+                }
+            }
+        }
+
+        System.out.println(Arrays.toString(array));
+    }
+
+    /**
+     * Rearranges elements so that odd numbers appear at the end while preserving relative order.
+     *
+     * @param array input integer array
+     */
+    public static void moveOddsToEnd(int[] array) {
+        if (array == null) {
+            return;
+        }
+
+        int[] result = new int[array.length];
+        int pos = 0;
+
+        for (int number : array) {
+            if (number % 2 == 0) {
+                result[pos++] = number;
+            }
+        }
+
+        for (int number : array) {
+            if (number % 2 != 0) {
+                result[pos++] = number;
+            }
+        }
+
+        for (int i = 0; i < array.length; i++) {
+            array[i] = result[i];
+        }
+
+        System.out.println(Arrays.toString(array));
+    }
+
+    /**
+     * Removes all zeros from the given double array and prints the resulting array.
+     *
+     * @param array input double array
+     * @return new array without zero elements
+     */
+    public static double[] removeZeros(double[] array) {
+        if (array == null) {
+            return new double[0];
+        }
+
+        int size = 0;
+
+        for (double value : array) {
+            if (value != 0.0) {
+                size++;
+            }
+        }
+
+        double[] result = new double[size];
+        int index = 0;
+
+        for (double value : array) {
+            if (value != 0.0) {
+                result[index++] = value;
+            }
+        }
+
+        System.out.println(Arrays.toString(result));
+        return result;
+    }
+
+    /**
+     * Finds and prints the longest contiguous non-decreasing subarray.
+     *
+     * @param array input integer array
+     */
+    public static void printLongestIncreasingSubsequence(int[] array) {
+        if (array == null || array.length == 0) {
+            System.out.println("{}");
+            return;
+        }
+
+        int start = 0;
+        int bestStart = 0;
+        int bestLength = 1;
+        int currentLength = 1;
+
+        for (int i = 1; i < array.length; i++) {
+            if (array[i] >= array[i - 1]) {
+                currentLength++;
+            } else {
+                currentLength = 1;
+                start = i;
+            }
+
+            if (currentLength > bestLength) {
+                bestLength = currentLength;
+                bestStart = start;
+            }
+        }
+
+        int[] result = Arrays.copyOfRange(
+                array, bestStart, bestStart + bestLength
+        );
+
+        System.out.println(Arrays.toString(result));
+    }
+
+    /**
+     * Reads a binary array (0s and 1s) from console and prints its decimal value.
+     *
+     * @param scanner Scanner instance for console input
+     * @return decimal value of the binary array
+     */
+    public static int binaryArrayToDecimal(Scanner scanner) {
+        System.out.print("Enter length of binary array: ");
+        int size = scanner.nextInt();
+
+        int[] bits = new int[size];
+
+        System.out.println("Enter binary digits (0 or 1):");
+
+        for (int i = 0; i < size; i++) {
+            bits[i] = scanner.nextInt();
+        }
+
+        return binaryArrayToDecimal(bits);
+    }
+
+    /**
+     * Converts an array of binary digits (0s and 1s) into its decimal representation and prints it.
+     *
+     * @param bits array containing binary digits (0 or 1)
+     * @return decimal value
+     */
+    public static int binaryArrayToDecimal(int[] bits) {
+        if (bits == null || bits.length == 0) {
+            System.out.println(0);
+            return 0;
+        }
+
+        int decimal = 0;
+
+        for (int bit : bits) {
+            decimal = decimal * 2 + bit;
+        }
+
+        System.out.println(decimal);
+        return decimal;
+    }
+
+    /**
+     * Prints all elements strictly above the main diagonal of a matrix.
+     *
+     * @param matrix 2D integer array
+     */
+    public static void printAboveMainDiagonal(int[][] matrix) {
+        if (matrix == null || matrix.length == 0) {
+            return;
+        }
+
+        for (int i = 0; i < matrix.length; i++) {
+            for (int j = i + 1; j < matrix[i].length; j++) {
+                System.out.println(matrix[i][j]);
+            }
+        }
+    }
+
+    /**
+     * Transposes a square matrix across its main diagonal and prints the result.
+     *
+     * @param matrix square 2D integer array
+     */
+    public static void transposeSquareMatrix(int[][] matrix) {
+        if (matrix == null || matrix.length == 0) {
+            return;
+        }
+
+        for (int i = 0; i < matrix.length; i++) {
+            for (int j = i + 1; j < matrix.length; j++) {
+                int temp = matrix[i][j];
+                matrix[i][j] = matrix[j][i];
+                matrix[j][i] = temp;
+            }
+        }
+
+        for (int[] row : matrix) {
+            System.out.println(Arrays.toString(row));
+        }
+    }
+
+    /**
+     * Prints "YES" if the sum of elements in every row of the square matrix is even,
+     * and "NO" otherwise.
+     *
+     * @param matrix square 2D integer array
+     */
+    public static void checkAllRowsEvenSum(int[][] matrix) {
+        if (matrix == null || matrix.length == 0) {
+            System.out.println("NO");
+            return;
+        }
+
+        for (int[] row : matrix) {
+            int sum = 0;
+
+            for (int value : row) {
+                sum += value;
+            }
+
+            if (sum % 2 != 0) {
+                System.out.println("NO");
+                return;
+            }
+        }
+
+        System.out.println("YES");
+    }
+
+    public static void main(String[] args) {
+
+        printPositive(new int[]{-5, 3, 0, 8, -2});
+
+        printReverse(new short[]{4, 8, 2, 6});
+
+        printMax(new long[]{34L, 102L, -15L, 67L});
+
+        printMin(new float[]{3.7f, -2.5f, 6.1f, 0.8f});
+
+        int[] source = {3, 6, 9, 12};
+        int[] destination = new int[source.length];
+        copyArray(source, destination);
+
+        sumArrays(new int[]{2, 4, 6, 8},
+                new int[]{1, 3, 5, 7});
+
+        countOccurrences(new int[]{2, 4, 2, 6, 2, 8}, 2);
+
+        printTriples(new int[]{2, 4, 6, 8});
+
+        sortDescending(new int[]{7, 3, 9, 1, 5});
+
+        moveOddsToEnd(new int[]{3, 8, 5, 2, 7, 4});
+
+        removeZeros(new double[]{2.5, 0, 4.8, 0, 7.1});
+
+        printLongestIncreasingSubsequence(
+                new int[]{2, 4, 6, 3, 5, 7, 8, 1}
+        );
+
+        binaryArrayToDecimal(new int[]{1, 0, 1, 1, 0, 1});
+
+        int[][] matrix = {
+                {2, 4, 6},
+                {8, 10, 12},
+                {14, 16, 18}
+        };
+
+        printAboveMainDiagonal(matrix);
+
+        transposeSquareMatrix(matrix);
+
+        int[][] evenMatrix = {
+                {2, 4, 6},
+                {1, 3, 2},
+                {8, 4, 2}
+        };
+
+        checkAllRowsEvenSum(evenMatrix);
+
+        int[][] oddMatrix = {
+                {2, 4, 5},
+                {1, 3, 2},
+                {8, 4, 2}
+        };
+
+        checkAllRowsEvenSum(oddMatrix);
+    }
+}
