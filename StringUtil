@@ -1,0 +1,298 @@
+
+import java.util.Scanner;
+
+public class StringUtil {
+
+    /**
+     * Joins two strings together.
+     * @param first the first string
+     * @param second the second string
+     * @return the combined string
+     */
+    public static String concat(String first, String second) {
+        return first.concat(second);
+    }
+
+    /**
+     * Adds two integers and joins the result with a string.
+     * @param x the first number
+     * @param y the second number
+     * @param text the string to append
+     * @return the resulting string
+     */
+    public static String concat(int x, int y, String text) {
+        return String.valueOf(x + y).concat(text);
+    }
+
+    /**
+     * Combines a string, an integer and another string.
+     * @param first the first string
+     * @param number the integer value
+     * @param second the last string
+     * @return the combined string
+     */
+    public static String concat(String first, int number, String second) {
+        return first + number + second;
+    }
+
+    /**
+     * Joins two numbers and two strings into one string.
+     * @param first the starting string
+     * @param x the first number
+     * @param y the second number
+     * @param last the ending string
+     * @return the combined result
+     */
+    public static String concat(String first, int x, int y, String last) {
+        return first + (x + "") + y + last;
+    }
+
+    /**
+     * Displays every word on a separate line.
+     * @param text the input sentence
+     */
+    public static void printWords(String text) {
+        String[] parts = text.split(" ");
+        for (String part : parts) {
+            System.out.println(part);
+        }
+    }
+
+    /**
+     * Creates a reversed version of the given string.
+     * @param text the original string
+     * @return the reversed string
+     */
+    public static String reverse(String text) {
+        StringBuilder reversed = new StringBuilder();
+
+        for (int i = text.length() - 1; i >= 0; i--) {
+            reversed.append(text.charAt(i));
+        }
+
+        return reversed.toString();
+    }
+
+    /**
+     * Finds the number of non-overlapping occurrences of a substring.
+     * @param text the text to search in
+     * @param part the substring being searched for
+     * @return the number of occurrences
+     */
+    public static int countSubString(String text, String part) {
+        if (text == null || part == null || part.length() == 0) {
+            return 0;
+        }
+
+        int total = 0;
+        int position = 0;
+
+        while (position <= text.length() - part.length()) {
+            int found = text.indexOf(part, position);
+
+            if (found == -1) {
+                break;
+            }
+
+            total++;
+            position = found + part.length();
+        }
+
+        return total;
+    }
+
+    /**
+     * Changes all lowercase letters to uppercase.
+     * @param text the input text
+     * @return the uppercase string
+     */
+    public static String toUpperCaseString(String text) {
+        return text.toUpperCase();
+    }
+
+    /**
+     * Converts a string to uppercase using StringBuilder.
+     * @param text the original text
+     * @return the converted string
+     */
+    public static String toUpperCaseBuilder(String text) {
+        StringBuilder result = new StringBuilder();
+
+        for (char ch : text.toCharArray()) {
+            result.append(Character.toUpperCase(ch));
+        }
+
+        return result.toString();
+    }
+
+    /**
+     * Reads a string and adds '*' characters until its length reaches 20.
+     */
+    public static void fillString() {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Enter a string: ");
+        String text = input.nextLine();
+
+        StringBuilder result = new StringBuilder(text);
+
+        while (result.length() < 20) {
+            result.append('*');
+        }
+
+        System.out.println(result);
+    }
+
+    /**
+     * Removes every lowercase 'a' character.
+     * @param text the input string
+     * @return the string without 'a'
+     */
+    public static String removeA(String text) {
+        return text.replaceAll("a", "");
+    }
+
+    /**
+     * Removes lowercase 'a' characters using StringBuilder.
+     * @param text the original string
+     * @return the modified string
+     */
+    public static String removeABuilder(String text) {
+        StringBuilder result = new StringBuilder();
+
+        for (int i = 0; i < text.length(); i++) {
+            if (text.charAt(i) != 'a') {
+                result.append(text.charAt(i));
+            }
+        }
+
+        return result.toString();
+    }
+
+    /**
+     * Replaces every lowercase 'a' with an asterisk.
+     * @param text the original string
+     * @return the modified string
+     */
+    public static String replaceA(String text) {
+        return text.replace("a", "*");
+    }
+
+    /**
+     * Finds the longest word in a sentence.
+     * @param text the input sentence
+     * @return the longest word
+     */
+    public static String longestWord(String text) {
+        String[] words = text.split("\\s+");
+        String answer = "";
+
+        for (String word : words) {
+            word = word.replaceAll("[.,!?]", "");
+
+            if (word.length() > answer.length()) {
+                answer = word;
+            }
+        }
+
+        return answer;
+    }
+
+    /**
+     * Finds the position of the first occurrence of a character.
+     * @param text the string to search
+     * @param character the character to find
+     * @return the index of the character, or -1 if not found
+     */
+    public static int findIndex(String text, String character) {
+        return text.indexOf(character.charAt(0));
+    }
+
+    /**
+     * Prints a substring from index 0 through the specified index.
+     * @param text the input string
+     * @param index the last index to include
+     */
+    public static void printSubLine(String text, int index) {
+        if (index >= 0 && index < text.length()) {
+            System.out.println(text.substring(0, index + 1));
+        }
+    }
+
+    /**
+     * Prints part of a StringBuilder from the beginning to the given index.
+     * @param text the StringBuilder object
+     * @param index the last index to include
+     */
+    public static void printSubLine(StringBuilder text, int index) {
+        if (index >= 0 && index < text.length()) {
+            System.out.println(text.substring(0, index + 1));
+        }
+    }
+
+    /**
+     * Checks whether a string contains at least one character.
+     * @param text the string to check
+     * @return true if the string is not null and not empty
+     */
+    public static boolean isNotEmpty(String text) {
+        return text != null && text.length() > 0;
+    }
+
+    /**
+     * Splits a sentence by commas and returns its longest part.
+     * @param text the input sentence
+     * @return the longest part without surrounding spaces
+     */
+    public static String longestPart(String text) {
+        String[] parts = text.split(",");
+        String result = "";
+
+        for (String part : parts) {
+            String current = part.trim();
+
+            if (current.length() > result.length()) {
+                result = current;
+            }
+        }
+
+        return result;
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println(concat("Good ", "morning"));
+        System.out.println(concat(3, 4, " Java"));
+        System.out.println(concat("Number: ", 5, " test"));
+        System.out.println(concat("Result: ", 2, 6, " done"));
+
+        printWords("Java is a programming language");
+
+        String sentence = "Java is simple and Java is useful";
+
+        System.out.println(reverse("programming"));
+        System.out.println(countSubString(sentence, "Java"));
+        System.out.println(toUpperCaseString("java programming"));
+        System.out.println(toUpperCaseBuilder("java programming"));
+
+        fillString();
+
+        String sample = "Java is a programming language and a useful tool";
+
+        System.out.println(removeA(sample));
+        System.out.println(removeABuilder(sample));
+        System.out.println(replaceA(sample));
+
+        System.out.println(longestWord(sample));
+        System.out.println(findIndex(sample, "a"));
+
+        printSubLine("Programming", 5);
+        printSubLine(new StringBuilder("Programming"), 5);
+
+        System.out.println(isNotEmpty("Java"));
+        System.out.println(isNotEmpty(""));
+        System.out.println(isNotEmpty(null));
+
+        System.out.println(longestPart("Java, Python, C++, JavaScript"));
+    }
+}
